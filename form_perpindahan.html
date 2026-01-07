@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Perpindahan - Web Form Lengkap</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2c5aa0;
+            padding-bottom: 15px;
+        }
+        
+        .header h1 {
+            color: #2c5aa0;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 6px;
+        }
+        
+        .section-title {
+            background-color: #f0f5ff;
+            padding: 10px 15px;
+            margin: -20px -20px 20px -20px;
+            border-radius: 6px 6px 0 0;
+            font-weight: bold;
+            color: #2c5aa0;
+            border-bottom: 1px solid #d0ddf0;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .form-group-full {
+            flex: 1 0 100%;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #444;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2c5aa0;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44, 90, 160, 0.2);
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input {
+            margin-right: 8px;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 5px;
+        }
+        
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-option input {
+            margin-right: 8px;
+        }
+        
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .signature-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .signature-box {
+            width: 45%;
+            text-align: center;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #333;
+            padding-top: 40px;
+            margin-top: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            min-width: 150px;
+        }
+        
+        .btn-primary {
+            background-color: #2c5aa0;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1e3d6f;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #545b62;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+        
+        .tip-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #2c5aa0;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .tip-box p {
+            margin: 0;
+        }
+        
+        .form-instruction {
+            font-size: 13px;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .country-code {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .country-code input {
+            width: 80px;
+        }
+        
+        .family-member {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        
+        .family-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .remove-member {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .add-member {
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        @media print {
+            .button-group {
+                display: none;
+            }
+            
+            body {
+                background-color: white;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .add-member, .remove-member {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-group {
+                min-width: 100%;
+                margin-right: 0;
+            }
+            
+            .signature-area {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .signature-box {
+                width: 100%;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <!-- Library untuk mengenerate DOCX -->
+    <script src="https://unpkg.com/docx@7.7.0/build/index.js"></script>
+    <script src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>FORMULIR PENDAFTARAN PERPINDAHAN</h1>
+            <p>Isi formulir ini dengan data yang benar dan lengkap sesuai dengan dokumen yang Anda miliki</p>
+        </div>
+        
+        <!-- Bagian Data Pribadi -->
+        <div class="form-section">
+            <div class="section-title">Data Pribadi</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="namaLengkap">1. Nama Lengkap</label>
+                    <input type="text" id="namaLengkap" placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jenisKelamin">2. Jenis Kelamin</label>
+                    <select id="jenisKelamin">
+                        <option value="">Pilih Jenis Kelamin</option>
+                        <option value="laki-laki">Laki-laki</option>
+                        <option value="perempuan">Perempuan</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tempatLahir">3. Tempat Lahir</label>
+                    <input type="text" id="tempatLahir" placeholder="Kota tempat lahir">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tanggalLahir">4. Tanggal Lahir</label>
+                    <input type="date" id="tanggalLahir">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="kewarganegaraan">5. Kewarganegaraan</label>
+                    <input type="text" id="kewarganegaraan" placeholder="Kewarganegaraan">
+                </div>
+                
+                <div class="form-group">
+                    <label for="agama">6. Agama</label>
+                    <select id="agama">
+                        <option value="">Pilih Agama</option>
+                        <option value="islam">Islam</option>
+                        <option value="kristen">Kristen</option>
+                        <option value="katolik">Katolik</option>
+                        <option value="hindu">Hindu</option>
+                        <option value="buddha">Buddha</option>
+                        <option value="konghucu">Konghucu</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="statusPerkawinan">7. Status Perkawinan</label>
+                    <select id="statusPerkawinan">
+                        <option value="">Pilih Status</option>
+                        <option value="belum-kawin">Belum Kawin</option>
+                        <option value="kawin">Kawin</option>
+                        <option value="cerai-hidup">Cerai Hidup</option>
+                        <option value="cerai-mati">Cerai Mati</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pendidikan">8. Pendidikan Terakhir</label>
+                    <select id="pendidikan">
+                        <option value="">Pilih Pendidikan</option>
+                        <option value="tidak-sekolah">Tidak Sekolah</option>
+                        <option value="sd">SD</option>
+                        <option value="smp">SMP</option>
+                        <option value="sma">SMA/SMK</option>
+                        <option value="d1-d3">D1-D3</option>
+                        <option value="s1">S1</option>
+                        <option value="s2">S2</option>
+                        <option value="s3">S3</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="pekerjaan">9. Pekerjaan</label>
+                    <input type="text" id="pekerjaan" placeholder="Pekerjaan saat ini">
+                </div>
+                
+                <div class="form-group">
+                    <label for="nik">10. NIK (Nomor Induk Kependudukan)</label>
+                    <input type="text" id="nik" placeholder="16 digit NIK">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nomorPaspor">11. Nomor Paspor</label>
+                    <input type="text" id="nomorPaspor" placeholder="Nomor paspor">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tanggalBerlakuPaspor">12. Tanggal Berlaku Paspor</label>
+                    <input type="date" id="tanggalBerlakuPaspor">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bagian untuk Pemegang ITAS/ITAP -->
+        <div class="form-section">
+            <div class="section-title">Diisi oleh Penduduk (Orang Asing) Pemegang ITAS/ITAP</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sponsorName">13. Nama Sponsor</label>
+                    <input type="text" id="sponsorName" placeholder="Masukkan nama sponsor">
+                </div>
+                
+                <div class="form-group">
+                    <label for="sponsorType">14. Tipe Sponsor</label>
+                    <select id="sponsorType">
+                        <option value="">Pilih Tipe Sponsor</option>
+                        <option value="organisasi">Organisasi Internasional</option>
+                        <option value="perorangan">Perorangan</option>
+                        <option value="pemerintah">Pemerintah</option>
+                        <option value="perusahaan">Perusahaan</option>
+                        <option value="tanpa">Tanpa Sponsor</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sponsorAddress">15. Alamat Sponsor</label>
+                    <input type="text" id="sponsorAddress" placeholder="Masukkan alamat sponsor">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="kitasNumber">16. Nomor KITAS/KITAP</label>
+                    <input type="text" id="kitasNumber" placeholder="Nomor dokumen">
+                </div>
+                
+                <div class="form-group">
+                    <label for="kitasDate">Tanggal KITAS/KITAP</label>
+                    <input type="date" id="kitasDate">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bagian untuk Pindah Luar Negeri -->
+        <div class="form-section">
+            <div class="section-title">Diisi oleh Penduduk yang Mengajukan Surat Keterangan Pindah Luar Negeri</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="destinationCountry">17. Negara Tujuan</label>
+                    <input type="text" id="destinationCountry" placeholder="Nama negara tujuan">
+                </div>
+                
+                <div class="form-group">
+                    <label for="destinationAddress">18. Alamat Tujuan</label>
+                    <input type="text" id="destinationAddress" placeholder="Alamat di negara tujuan">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="responsiblePerson">19. Penanggung Jawab</label>
+                    <input type="text" id="responsiblePerson" placeholder="Nama penanggung jawab">
+                </div>
+                
+                <div class="form-group">
+                    <label for="moveDate">20. Rencana Pindah Tanggal</label>
+                    <input type="date" id="moveDate">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group country-code">
+                    <label for="countryCode">Kode Negara</label>
+                    <input type="text" id="countryCode" placeholder="Kode negara">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bagian Data Keluarga yang Ikut -->
+        <div class="form-section">
+            <div class="section-title">Data Keluarga yang Ikut Pindah</div>
+            <div id="familyMembersContainer">
+                <!-- Anggota keluarga akan ditambahkan di sini -->
+            </div>
+            <button type="button" class="add-member" id="addFamilyMember">+ Tambah Anggota Keluarga</button>
+        </div>
+        
+        <!-- Tip Box -->
+        <div class="tip-box">
+            <p><strong>Tip:</strong> Pastikan semua data yang Anda masukkan telah sesuai dengan dokumen resmi yang Anda miliki sebelum mengunduh formulir. Periksa kembali tanggal lahir dan nomor dokumen.</p>
+        </div>
+        
+        <!-- Area Tanda Tangan -->
+        <div class="signature-area">
+            <div class="signature-box">
+                <p><strong>Mengetahui</strong></p>
+                <p>Kepala Dinas/Suku Dinas/UPT Dinas Kependudukan dan Pencatatan Sipil</p>
+                <div class="signature-line"></div>
+                <p class="form-instruction">Tempat, Tanggal: ________________________</p>
+            </div>
+            
+            <div class="signature-box">
+                <p><strong>Pemohon</strong></p>
+                <p>(Tanda tangan dan nama lengkap)</p>
+                <div class="signature-line"></div>
+                <p class="form-instruction">Tempat, Tanggal: ________________________</p>
+            </div>
+        </div>
+        
+        <!-- Tombol Aksi -->
+        <div class="button-group">
+            <button class="btn btn-secondary" id="resetBtn">Reset Form</button>
+            <button class="btn btn-primary" id="printBtn">Cetak Formulir</button>
+            <button class="btn btn-success" id="downloadBtn">Unduh sebagai DOCX</button>
+        </div>
+    </div>
+
+    <script>
+        // Template untuk anggota keluarga
+        const familyMemberTemplate = `
+            <div class="family-member">
+                <div class="family-header">
+                    <h4>Anggota Keluarga</h4>
+                    <button type="button" class="remove-member">Hapus</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" class="family-name" placeholder="Nama lengkap anggota keluarga">
+                    </div>
+                    <div class="form-group">
+                        <label>Hubungan Keluarga</label>
+                        <select class="family-relation">
+                            <option value="">Pilih Hubungan</option>
+                            <option value="suami">Suami</option>
+                            <option value="istri">Istri</option>
+                            <option value="anak">Anak</option>
+                            <option value="ayah">Ayah</option>
+                            <option value="ibu">Ibu</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tanggal Lahir</label>
+                        <input type="date" class="family-birthdate">
+                    </div>
+                    <div class="form-group">
+                        <label>NIK</label>
+                        <input type="text" class="family-nik" placeholder="NIK anggota keluarga">
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tanggal default untuk hari ini
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('kitasDate').value = today;
+            document.getElementById('moveDate').value = today;
+            document.getElementById('tanggalLahir').value = '1980-01-01';
+            
+            // Set default untuk tanggal berlaku paspor (misalnya 5 tahun dari sekarang)
+            const fiveYearsFromNow = new Date();
+            fiveYearsFromNow.setFullYear(fiveYearsFromNow.getFullYear() + 5);
+            document.getElementById('tanggalBerlakuPaspor').value = fiveYearsFromNow.toISOString().split('T')[0];
+            
+            // Kelola anggota keluarga
+            const familyMembersContainer = document.getElementById('familyMembersContainer');
+            const addFamilyMemberBtn = document.getElementById('addFamilyMember');
+            
+            // Fungsi untuk menambah anggota keluarga
+            addFamilyMemberBtn.addEventListener('click', function() {
+                const memberDiv = document.createElement('div');
+                memberDiv.innerHTML = familyMemberTemplate;
+                familyMembersContainer.appendChild(memberDiv);
+                
+                // Tambahkan event listener untuk tombol hapus
+                const removeBtn = memberDiv.querySelector('.remove-member');
+                removeBtn.addEventListener('click', function() {
+                    if (familyMembersContainer.children.length > 1) {
+                        memberDiv.remove();
+                    } else {
+                        alert('Minimal harus ada satu anggota keluarga.');
+                    }
+                });
+            });
+            
+            // Tambahkan anggota keluarga pertama secara default
+            addFamilyMemberBtn.click();
+            
+            // Reset form
+            document.getElementById('resetBtn').addEventListener('click', function() {
+                if (confirm('Apakah Anda yakin ingin mengosongkan semua data yang telah diisi?')) {
+                    document.querySelectorAll('input, select, textarea').forEach(element => {
+                        if (element.type === 'text' || element.type === 'date' || 
+                            element.type === 'number' || element.type === 'tel' || 
+                            element.tagName === 'SELECT' || element.tagName === 'TEXTAREA') {
+                            element.value = '';
+                        }
+                    });
+                    
+                    // Reset tanggal ke default
+                    document.getElementById('kitasDate').value = today;
+                    document.getElementById('moveDate').value = today;
+                    document.getElementById('tanggalLahir').value = '1980-01-01';
+                    document.getElementById('tanggalBerlakuPaspor').value = fiveYearsFromNow.toISOString().split('T')[0];
+                    
+                    // Reset anggota keluarga (hanya satu yang tersisa)
+                    familyMembersContainer.innerHTML = '';
+                    addFamilyMemberBtn.click();
+                    
+                    alert('Formulir telah direset!');
+                }
+            });
+            
+            // Cetak formulir
+            document.getElementById('printBtn').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Unduh sebagai DOCX
+            document.getElementById('downloadBtn').addEventListener('click', function() {
+                generateDocx();
+            });
+            
+            // Fungsi untuk menghasilkan file DOCX
+            async function generateDocx() {
+                // Periksa apakah field penting sudah diisi
+                const namaLengkap = document.getElementById('namaLengkap').value;
+                const nik = document.getElementById('nik').value;
+                
+                if (!namaLengkap || !nik) {
+                    alert('Harap isi field "Nama Lengkap" dan "NIK" sebelum mengunduh.');
+                    return;
+                }
+                
+                // Kumpulkan data anggota keluarga
+                const familyMembers = [];
+                document.querySelectorAll('.family-member').forEach(member => {
+                    const name = member.querySelector('.family-name').value;
+                    const relation = member.querySelector('.family-relation').value;
+                    const birthdate = member.querySelector('.family-birthdate').value;
+                    const memberNik = member.querySelector('.family-nik').value;
+                    
+                    if (name || relation || birthdate || memberNik) {
+                        familyMembers.push({
+                            name: name || '-',
+                            relation: relation || '-',
+                            birthdate: birthdate ? formatDate(birthdate) : '-',
+                            nik: memberNik || '-'
+                        });
+                    }
+                });
+                
+                // Buat dokumen dengan docx
+                const doc = new docx.Document({
+                    sections: [{
+                        properties: {},
+                        children: [
+                            // Header
+                            new docx.Paragraph({
+                                text: "FORMULIR PERPINDAHAN",
+                                heading: docx.HeadingLevel.TITLE,
+                                alignment: docx.AlignmentType.CENTER,
+                                spacing: { after: 200 }
+                            }),
+                            
+                            // Data Pribadi
+                            new docx.Paragraph({
+                                text: "DATA PRIBADI",
+                                heading: docx.HeadingLevel.HEADING_2,
+                                spacing: { before: 200, after: 100 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `1. Nama Lengkap: ${namaLengkap}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `2. Jenis Kelamin: ${document.getElementById('jenisKelamin').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `3. Tempat Lahir: ${document.getElementById('tempatLahir').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `4. Tanggal Lahir: ${formatDate(document.getElementById('tanggalLahir').value)}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `5. Kewarganegaraan: ${document.getElementById('kewarganegaraan').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `6. Agama: ${document.getElementById('agama').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `7. Status Perkawinan: ${document.getElementById('statusPerkawinan').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `8. Pendidikan Terakhir: ${document.getElementById('pendidikan').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `9. Pekerjaan: ${document.getElementById('pekerjaan').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `10. NIK: ${nik}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `11. Nomor Paspor: ${document.getElementById('nomorPaspor').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `12. Tanggal Berlaku Paspor: ${formatDate(document.getElementById('tanggalBerlakuPaspor').value)}`,
+                                spacing: { after: 100 }
+                            }),
+                            
+                            // Data Sponsor
+                            new docx.Paragraph({
+                                text: "DIISI OLEH PENDUDUK (ORANG ASING) PEMEGANG ITAS/ITAP",
+                                heading: docx.HeadingLevel.HEADING_2,
+                                spacing: { before: 100, after: 100 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `13. Nama Sponsor: ${document.getElementById('sponsorName').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `14. Tipe Sponsor: ${document.getElementById('sponsorType').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `15. Alamat Sponsor: ${document.getElementById('sponsorAddress').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `16. Nomor dan Tanggal KITAS & KITAP: ${document.getElementById('kitasNumber').value || '-'} - ${formatDate(document.getElementById('kitasDate').value)}`,
+                                spacing: { after: 100 }
+                            }),
+                            
+                            // Data Pindah Luar Negeri
+                            new docx.Paragraph({
+                                text: "DIISI OLEH PENDUDUK YANG MENGAJUKAN SURAT KETERANGAN PINDAH LUAR NEGERI",
+                                heading: docx.HeadingLevel.HEADING_2,
+                                spacing: { before: 100, after: 100 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `17. Negara Tujuan: ${document.getElementById('destinationCountry').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `18. Alamat Tujuan: ${document.getElementById('destinationAddress').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `19. Penanggung Jawab: ${document.getElementById('responsiblePerson').value || '-'}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `20. Rencana Pindah Tanggal: ${formatDate(document.getElementById('moveDate').value)}`,
+                                spacing: { after: 50 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `Kode Negara: ${document.getElementById('countryCode').value || '-'}`,
+                                spacing: { after: 100 }
+                            }),
+                            
+                            // Data Keluarga yang Ikut
+                            familyMembers.length > 0 ? new docx.Paragraph({
+                                text: "DATA KELUARGA YANG IKUT PINDAH",
+                                heading: docx.HeadingLevel.HEADING_2,
+                                spacing: { before: 100, after: 50 }
+                            }) : new docx.Paragraph({ text: "" }),
+                            
+                            // Tambahkan setiap anggota keluarga
+                            ...familyMembers.flatMap((member, index) => [
+                                new docx.Paragraph({
+                                    text: `Anggota ${index + 1}: ${member.name} (${member.relation})`,
+                                    spacing: { after: 10 }
+                                }),
+                                new docx.Paragraph({
+                                    text: `   Tanggal Lahir: ${member.birthdate}, NIK: ${member.nik}`,
+                                    spacing: { after: 20 }
+                                })
+                            ]),
+                            
+                            // Tanda tangan
+                            new docx.Paragraph({
+                                text: "Mengetahui",
+                                spacing: { before: 300, after: 300 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: "Kepala Dinas/Suku Dinas/UPT Dinas Kependudukan dan Pencatatan Sipil",
+                                spacing: { after: 100 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: "_________________________________________________",
+                                spacing: { after: 200 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: "Pemohon",
+                                spacing: { before: 200, after: 300 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: "_________________________________________________",
+                                spacing: { after: 100 }
+                            }),
+                            
+                            new docx.Paragraph({
+                                text: `(${namaLengkap})`,
+                                spacing: { after: 200 }
+                            }),
+                            
+                            // Footer
+                            new docx.Paragraph({
+                                text: `Dokumen dibuat pada: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`,
+                                alignment: docx.AlignmentType.CENTER,
+                                spacing: { before: 300 }
+                            })
+                        ]
+                    }]
+                });
+                
+                // Generate dan unduh file
+                docx.Packer.toBlob(doc).then(blob => {
+                    window.saveAs(blob, `Formulir_Perpindahan_${namaLengkap.replace(/\s+/g, '_')}.docx`);
+                    alert('Formulir berhasil diunduh sebagai file DOCX!');
+                });
+            }
+            
+            // Fungsi untuk memformat tanggal
+            function formatDate(dateString) {
+                if (!dateString) return '-';
+                const date = new Date(dateString);
+                return date.toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+        });
+    </script>
+</body>
+</html>
